@@ -6,6 +6,7 @@ let
 in
 {
   imports = [
+    ./common.nix
     inputs.dms.homeModules.dank-material-shell
   ];
 
@@ -82,36 +83,9 @@ in
   #
   #  /etc/profiles/per-user/jacob/etc/profile.d/hm-session-vars.sh
   #
- 	home.sessionPath = [
-    "$HOME/.cargo/bin"
-  ];
-  programs={ 
-  	fzf = {
-			enable = true;
-			enableFishIntegration = true;
-			enableBashIntegration = true;
-			enableZshIntegration = true;
-		};
-		bash = {
-			enable = true;
-			enableCompletion = true;
-			shellAliases = {
-				nixRebuild = "sudo nixos-rebuild switch --flake /etc/nixos/#$(hostname)";
-				nixConfig = "cd /etc/nixos/";
-				config = "cd ~/.config/";
-				cat = "bat";
-				grep = "rg";
-				ls = "exa";
-				tree = "exa --tree";
-				find = "fd";
-			};
-  	};
-		bat.enable = true;
-		eza.enable = true;
-		ripgrep.enable = true;
-		fd.enable = true;
-	};
-
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
+  # NixOS-only aliases; shared CLI config lives in ./common.nix
+  programs.bash.shellAliases = {
+    nixRebuild = "sudo nixos-rebuild switch --flake /etc/nixos/#$(hostname)";
+    nixConfig = "cd /etc/nixos/";
+  };
 }

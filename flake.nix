@@ -89,6 +89,19 @@
         # };
       };
       
+      # Standalone Home Manager configs for non-NixOS machines
+      homeConfigurations = {
+        # Ubuntu laptop (non-NixOS)
+        "jsanzone@ubuntu-laptop" = inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = import pkgs {
+            system = "x86_64-linux";
+            config.allowUnfree = true;
+          };
+          extraSpecialArgs = { inherit inputs; };
+          modules = [ ./hosts/ubuntu-laptop/home.nix ];
+        };
+      };
+
       # Expose the helper functions for easy host addition
       lib = customLib // {
         inherit mkHost;
