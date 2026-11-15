@@ -41,7 +41,6 @@ in
     # Prebuilt from cache.nixos.org. The flake's dms-shell fetches Go modules
     # from proxy.golang.org at build time, which isn't reachable on this network.
     package = pkgs.dux-shell;
-    quickshell.package = pkgs.quickshell;
   };
   # Package only; existing hand-written ~/.config/mango is left untouched
   # (the module writes config.conf only when settings/extraConfig are set).
