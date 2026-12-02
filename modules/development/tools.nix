@@ -47,7 +47,7 @@ with lib;
       ] ++ optionals config.modules.development.tools.ai.enable [
         (opencode.overrideAttrs (old: {
           node_modules = old.node_modules.overrideAttrs (_: {
-            outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
+            outputHash = "sha256-UOF9owEBSuVKX/hBhef7Wr4ymlNgTL21BiVBr+9a8Zo=";
           });
         }))
       ] ++ optionals config.modules.development.tools.cloudDev.enable [
