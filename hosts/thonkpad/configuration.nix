@@ -69,6 +69,7 @@
   programs.neovim.defaultEditor = true;
   
   # Lid switch behavior
+  services.logind.settings.Login.HandleLidSwitch = "ignore";
   services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
   
   # Boot loader
