@@ -4,7 +4,7 @@
   # Define user accounts
   users.users.jacob = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "docker" "input" "audio" "video" ]; # Enable 'sudo', gaming for the user
+    extraGroups = [ "wheel" "docker" "input" "audio" "video" "libvirtd" "kvm" ]; # Enable 'sudo', gaming, and virtualization for the user
     packages = with pkgs; [
       tree
     ];

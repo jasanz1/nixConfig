@@ -53,6 +53,8 @@
     tools.containers.enable = lib.mkDefault true;
   };
 
+  modules.services.libvirt.enable = lib.mkDefault true;
+
 
   modules.system.packages = {
     enable = lib.mkDefault true;

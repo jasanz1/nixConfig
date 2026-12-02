@@ -64,6 +64,33 @@ modules.services.docker = {
 - Standard Docker socket
 - Container networking enabled
 
+### Libvirt/KVM (`libvirt.nix`)
+
+Virtualization support using KVM/QEMU through libvirt.
+
+#### Options
+
+```nix
+modules.services.libvirt = {
+  enable = true;  # Enable Libvirt/KVM virtualization
+};
+```
+
+#### Features
+
+- **KVM/QEMU**: Hardware-accelerated virtualization
+- **Libvirt**: VM lifecycle and networking management
+- **virt-manager**: Graphical VM management
+- **SPICE USB Redirection**: USB passthrough support
+- **SWTPM**: Software TPM support for guests
+
+#### Default Configuration
+
+- libvirtd enabled with QEMU/KVM
+- virt-manager enabled
+- SPICE USB redirection enabled
+- SWTPM enabled
+
 ## Default Configuration
 
 The `default.nix` file in this directory:

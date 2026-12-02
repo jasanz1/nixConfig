@@ -5,5 +5,6 @@
   imports = [
     ./openssh.nix
     ./docker.nix
+    ./libvirt.nix
   ];
 }
